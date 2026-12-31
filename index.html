@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="秘書">
+  <title>秘書アプリ</title>
+  <style>
+    /* 色はここでまとめて管理する */
+    :root { color-scheme: light dark; --bg: #eef4f2; --text: #1f3a36; --accent: #2f7d6d; --on-accent: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #14211f; --text: #e3f0ec; --accent: #7fd1bd; --on-accent: #10201d; }
+    }
+    body {
+      margin: 0;
+      padding: calc(env(safe-area-inset-top) + 32px) 24px 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      line-height: 1.7;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>秘書アプリ 試作1</h1>
+  <p>ボタンを押した回数を、この端末に保存します。</p>
+  <p>保存されている回数: <strong id="count">0</strong></p>
+  <button id="add" type="button">1回数える</button>
+
+  <script>
+    const KEY = "secretary-test-count";               // 保存するときの名前
+    const countEl = document.getElementById("count"); // 回数を表示する場所
+
+    // 保存済みの値を読み込む（なければ0）
+    let count = Number(localStorage.getItem(KEY) ?? 0);
+    countEl.textContent = count;
+
+    // ボタンが押されたら、増やして保存して表示する
+    document.getElementById("add").addEventListener("click", () => {
+      count += 1;
+      localStorage.setItem(KEY, count);
+      countEl.textContent = count;
+    });
+  </script>
+</body>
+</html>

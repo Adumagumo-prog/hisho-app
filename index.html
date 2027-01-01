@@ -6,25 +6,40 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="秘書">
 <title>秘書アプリ</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
 <style>
-:root{color-scheme:light dark;--bg:#eef4f2;--card:#fff;--text:#1f3a36;--sub:#5d736f;--accent:#2f7d6d;--on:#fff;--warn:#a35a00;--bad:#c0302b}
-@media (prefers-color-scheme:dark){:root{--bg:#14211f;--card:#1f302d;--text:#e3f0ec;--sub:#9db5b0;--accent:#7fd1bd;--on:#10201d;--warn:#f0b35a;--bad:#ff8a80}}
-body{margin:0;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 90px);background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif}
-button,input,select{font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--accent);padding:10px 12px;background:var(--card);color:var(--text)}
-button.on,#addBtn{background:var(--accent);color:var(--on)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.row input[type=text]{flex:1;min-width:0}
-.item{background:var(--card);border-radius:12px;padding:12px;margin:8px 0}
-.item small{display:block;color:var(--sub)}
-.item small.soon{color:var(--warn)} .item small.over{color:var(--bad);font-weight:bold}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);background:var(--bg)}
-nav button{flex:1}
-#undo{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 70px)}
+:root{--text:#1f3a36;--accent:#2f7d6d}
+body{margin:0;min-height:100vh;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 96px);background:linear-gradient(180deg,#d6efe9,#f6f3e8) fixed;color:var(--text);font-family:-apple-system,"Hiragino Sans",sans-serif}
+button,input,select{font:inherit;font-size:16px;border-radius:12px;border:1px solid #b5d3cb;padding:10px 12px;background:#fff;color:var(--text)}
+button.on,#addBtn{background:var(--accent);color:#fff}
+header{min-height:96px;padding-right:90px}h1{margin:0 0 8px;font-size:28px}
+#bubble{margin:0;background:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:14px;box-shadow:0 6px 16px #1f3a3629}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.row input[type=text]{flex:1;min-width:0}
+.group{background:#fff;border-radius:20px;box-shadow:0 6px 16px #1f3a3629;padding:6px 10px;margin:14px 0}
+.group h2{font-size:14px;margin:8px 4px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 3px var(--c)}
+.item{display:flex;align-items:center;gap:6px;min-height:56px;border-top:1px solid #e6efec;border-radius:10px}
+.item.over{background:#ff6e5a29}
+.check{width:44px;height:44px;flex:none;border:0;background:none;padding:10px}.check::before{content:"";display:block;width:20px;height:20px;border:2px solid var(--c);border-radius:50%}
+.name{flex:1;min-width:0;text-align:left;border:0;background:none;padding:6px 0}
+.name small{display:block;font-size:13px;color:#5d736f}.soon small{color:#8a4b00}.over small{color:#a1211a;font-weight:bold}
+.small{font-size:13px;padding:8px}
+nav{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;padding:4px;border-radius:26px;background:#fff;box-shadow:0 6px 16px #1f3a3640}
+nav button{flex:1;border:0}nav button.on{background:#cfe8e1;color:var(--text)}
+#undo{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 76px)}
+#orb{position:fixed;z-index:3;top:calc(env(safe-area-inset-top) + 14px);right:16px;width:76px;height:76px;border:0;padding:0;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#9fe8ff 38%,#50b4ff66 55%,#50b4ff00 70%);box-shadow:0 0 28px 6px #6ec8ff73;transition:top .3s,right .3s,scale .3s;animation:float 3s ease-in-out infinite}
+#orb.open{top:calc(env(safe-area-inset-top) + 50px);right:calc(50% - 38px);scale:1.5}
+@keyframes float{50%{translate:0 5px}}
+#menu{position:fixed;inset:0;z-index:2;background:#10201dcc;overflow:auto;padding:calc(env(safe-area-inset-top) + 160px) 16px 40px}
+#menu .group{padding:14px}#menu label{display:flex;gap:10px;align-items:center;margin:12px 0}#menu input[type=range]{flex:1}
+#menu .file,#menu .group>button{display:block;width:100%;box-sizing:border-box;margin:10px 0;text-align:center;border:1px solid #b5d3cb;border-radius:12px;padding:10px}
+.file input{display:none}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<h1 id="title"></h1>
+<header><h1 id="title"></h1><p id="bubble"></p></header>
+<button id="orb" type="button" aria-label="妖精と話す・メニュー"></button>
 <div id="subs" class="row"></div>
 <form id="form">
   <div class="row"><input type="text" id="name" placeholder="品名・内容" autocomplete="off"><button id="addBtn">追加</button></div>
@@ -37,14 +52,20 @@ nav button{flex:1}
   </div>
 </form>
 <div id="list"></div>
-<div id="backup" class="row">
+<div id="menu" hidden><div class="group">
+  <label>声<input type="range" id="v-voice" min="0" max="1" step="0.05"></label>
+  <label>BGM<input type="range" id="v-bgm" min="0" max="1" step="0.05"></label>
+  <label>効果音<input type="range" id="v-se" min="0" max="1" step="0.05"></label>
+  <label class="file">音声・音楽を読み込む<input type="file" id="assets" multiple accept=".wav,.mp3,.m4a,.txt,audio/*,text/plain"></label>
+  <p id="count">読み込み済みの音：0件</p><p id="last"></p>
   <button id="save" type="button">バックアップを書き出す</button>
-  <label>読み込む <input type="file" id="load" accept=".json"></label>
-</div>
+  <label class="file">バックアップから復元<input type="file" id="load" accept=".json"></label>
+  <button id="close" type="button">閉じる</button>
+</div></div>
 <button id="undo" hidden>元に戻す</button>
 <nav id="nav"></nav>
 <script>
-const TABS = { today:["今日",[]], task:["タスク",["やること","買い物"]], food:["食品",["冷蔵庫","冷凍庫","常温"]], stock:["備蓄",["備蓄"]] };
+const TABS = { today:["今日",[]], task:["タスク",["やること","買い物"]], food:["食品",["冷蔵庫","冷凍庫","常温"]], stock:["その他",["備蓄","非常時持出品"]] };
 const $ = id => document.getElementById(id);
 let db, items = [], tab = "today", sub = "", editing = null, lastRemoved = null;
 // 品名ごとの「登録日から何日後か」を覚える
@@ -60,8 +81,12 @@ const daysLeft = s => Math.round((new Date(s+"T00:00") - new Date(ymd(new Date()
 // ---- 保存（IndexedDB） ----
 function open() {
   return new Promise((ok, ng) => {
-    const r = indexedDB.open("hisho", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("items", { keyPath:"id" });
+    const r = indexedDB.open("hisho", 2);
+    r.onupgradeneeded = () => {
+      const names = r.result.objectStoreNames;
+      if (!names.contains("items")) r.result.createObjectStore("items", { keyPath:"id" });
+      if (!names.contains("files")) r.result.createObjectStore("files");
+    };
     r.onsuccess = () => ok(r.result);
     r.onerror = () => ng(r.error);
   });
@@ -97,10 +122,9 @@ function render() {
   const [title, subs] = TABS[tab];
   $("title").textContent = title;
   $("nav").replaceChildren(...Object.keys(TABS).map(k =>
-    button(TABS[k][0], () => { tab = k; sub = TABS[k][1][0] || ""; clearForm(); render(); }, k === tab)));
-  $("subs").replaceChildren(...(subs.length > 1 ? subs.map(s => button(s, () => { sub = s; render(); }, s === sub)) : []));
+    button(TABS[k][0], () => { if (k === "today") greet(status()[0]); tab = k; sub = TABS[k][1][0] || ""; clearForm(); render(); }, k === tab)));
+  $("subs").replaceChildren(...(subs.length ? subs.map(s => button(s, () => { sub = s; render(); }, s === sub)) : []));
   $("form").hidden = tab === "today";
-  $("backup").hidden = tab !== "today";
   $("time").hidden = tab !== "task";
   $("kind").hidden = tab !== "food";
   renderChips();
@@ -111,37 +135,142 @@ function render() {
     return button(name, () => { $("name").value = name; setDue(hist[k].days === null ? "" : after(hist[k].days)); if (hist[k].kind) $("kind").value = hist[k].kind; });
   }));
 
-  // 今日の画面：食品・タスクは3日以内、備蓄は30日以内
-  const shown = items
-    .filter(i => tab === "today" ? i.due && daysLeft(i.due) <= (i.area === "備蓄" ? 30 : 3) : i.area === sub)
-    .sort((a,b) => ((a.due || "9999") + a.time).localeCompare((b.due || "9999") + b.time));
-  $("list").replaceChildren(...shown.map(card));
-  if (!shown.length) $("list").textContent = tab === "today" ? "期限が近いものはありません。" : "まだ登録がありません。";
+  const byDue = (a,b) => ((a.due || "9999") + a.time).localeCompare((b.due || "9999") + b.time);
+  const pick = f => items.filter(f).sort(byDue);
+  const near = (areas, days) => pick(i => areas.includes(i.area) && i.due && daysLeft(i.due) <= days);
+  const group = (title, color, list) => {
+    const box = document.createElement("div"); box.className = "group"; box.style.setProperty("--c", color);
+    const h = document.createElement("h2"); h.textContent = `${title}（${list.length}）`;
+    box.append(h, ...list.map(card));
+    if (!list.length) box.append("まだ登録がありません。");
+    return box;
+  };
+  const colors = { task:"#3b6fd4", food:"#d9822b", stock:"#8a63c9" };
+  if (tab !== "today") $("list").replaceChildren(group(sub, colors[tab], pick(i => i.area === sub)));
+  else {
+    const groups = [
+      ["タスク", colors.task, near(["やること"], 3)],
+      ["食品の期限", colors.food, near(TABS.food[1], 3)],
+      ["その他の点検・期限", colors.stock, near(TABS.stock[1], 30)],
+      ["買い物リスト", "#2f9d7d", pick(i => i.area === "買い物")]
+    ].filter(g => g[2].length);
+    $("list").replaceChildren(...groups.map(g => group(...g)));
+    if (!groups.length) $("list").textContent = "今日確認するものはありません。";
+  }
+  if (!playing) $("bubble").textContent = status()[1];
 }
 
 function card(i) {
-  const div = document.createElement("div"); div.className = "item";
-  const name = document.createElement("strong"); name.textContent = i.name;
-  const info = document.createElement("small");
-  let text = "期限なし";
-  if (i.due) {
-    const n = daysLeft(i.due);
-    text = `${i.kind || "期限"} ${i.due} ${i.time}（${n < 0 ? -n + "日超過" : n === 0 ? "今日" : "あと" + n + "日"}）`;
-    info.className = n < 0 ? "over" : n <= 3 ? "soon" : "";
-  }
-  info.textContent = tab === "today" ? `${i.area}｜${text}` : text;
-  const row = document.createElement("div"); row.className = "row";
+  const n = i.due ? daysLeft(i.due) : null;
+  const div = document.createElement("div");
+  div.className = "item" + (n === null ? "" : n < 0 ? " over" : n <= 3 ? " soon" : "");
   const isTask = TABS.task[1].includes(i.area);
-  row.append(button(isTask ? "完了" : "使い切った", () => remove(i)));
-  if (!isTask) row.append(button("買い物へ", () => remove(i, { ...i, id: crypto.randomUUID(), area:"買い物", due:"", time:"", kind:"" })));
-  row.append(button("編集", () => edit(i)));
-  div.append(name, info, row);
+  const check = button("", () => remove(i)); check.className = "check";
+  check.setAttribute("aria-label", `${i.name}を${isTask ? "完了" : "使い切った"}`);
+  const name = button(i.name, () => edit(i)); name.className = "name";
+  const info = document.createElement("small");
+  info.textContent = (tab === "today" ? i.area + "｜" : "") + (n === null ? "期限なし" :
+    `${i.kind || "期限"} ${i.due.slice(5).replace("-","/")} ${i.time}（${n < 0 ? -n + "日超過" : n === 0 ? "今日" : "あと" + n + "日"}）`);
+  name.append(info); div.append(check, name);
+  const extra = (text, f) => { const b = button(text, f); b.className = "small"; div.append(b); };
+  if (i.area === "買い物") extra("買った", () => bought(i));
+  else if (!isTask) extra("買い物へ", () => remove(i, { ...i, id: crypto.randomUUID(), area:"買い物", from:i.area, due:"", time:"", kind:"" }));
   return div;
 }
+
+// ---- 音（Web Audio：iPhoneでも音量を調節できる） ----
+const ac = new (window.AudioContext || window.webkitAudioContext)();
+const out = {};
+for (const k of ["voice","bgm","se"]) { out[k] = ac.createGain(); out[k].connect(ac.destination); }
+const meter = ac.createAnalyser(); meter.fftSize = 512; out.voice.connect(meter);
+let vol = { voice:1, bgm:0.25, se:0.6 }, lines = {}, sounds = {}, bgm = null, playing = null, greeted = false, lastTalk = "", lastAdd = {};
+try { Object.assign(vol, JSON.parse(localStorage.getItem("hisho-volume"))); lines = JSON.parse(localStorage.getItem("hisho-lines")) || {}; } catch {}
+function applyVolume() {
+  for (const k in out) { out[k].gain.value = vol[k]; $("v-" + k).value = vol[k]; }
+  localStorage.setItem("hisho-volume", JSON.stringify(vol));
+}
+function source(name, kind) { const s = ac.createBufferSource(); s.buffer = sounds[name]; s.connect(out[kind]); return s; }
+function startBgm() { if (!bgm && sounds.app_BGM) { bgm = source("app_BGM", "bgm"); bgm.loop = true; bgm.start(); } }
+function se(name) { if (sounds[name]) source(name, "se").start(); }
+function say(name, delay = 0) {
+  if (!sounds[name]) return;
+  if (playing) { playing.onended = null; playing.stop(); }
+  const s = playing = source(name, "voice");
+  s.onended = () => { playing = null; $("orb").style.transform = ""; $("bubble").textContent = status()[1]; };
+  s.start(ac.currentTime + delay);
+  $("bubble").textContent = lines[name] || status()[1];
+  const data = new Uint8Array(meter.fftSize);
+  const move = () => { // 声の大きさに合わせて光の玉を膨らませる
+    if (playing !== s) return;
+    meter.getByteTimeDomainData(data);
+    const level = Math.sqrt(data.reduce((a, v) => a + (v - 128) ** 2, 0) / data.length) / 128;
+    $("orb").style.transform = `scale(${1 + Math.min(level * 2.5, 0.5)})`;
+    requestAnimationFrame(move);
+  };
+  move();
+}
+function status() {
+  const due = items.filter(i => i.due);
+  if (due.some(i => daysLeft(i.due) < 0)) return ["today_over", "期限を過ぎたものがあります。"];
+  if (due.some(i => daysLeft(i.due) <= 3)) return ["today_soon", "もうすぐ期限のものがあります。"];
+  return ["today_clear", "急ぎのものはありません。"];
+}
+function greet(next) { if (!greeted && sounds.hello) { greeted = true; say("hello"); } else say(next); }
+function pickTalk() {
+  const all = Object.keys(sounds).filter(k => k.startsWith("talk_"));
+  const list = all.length > 1 ? all.filter(k => k !== lastTalk) : all;
+  return lastTalk = list[Math.floor(Math.random() * list.length)];
+}
+// iPhoneは画面を操作するまで音を出せないため、操作のたびに再開を確認する
+document.addEventListener("click", () => { if (ac.state !== "running") ac.resume(); startBgm(); }, true);
+async function decode(name, blob) {
+  try { sounds[name] = await ac.decodeAudioData(await blob.arrayBuffer()); } catch {}
+  $("count").textContent = `読み込み済みの音：${Object.keys(sounds).length}件`;
+}
+$("assets").onchange = async e => {
+  for (const f of e.target.files) {
+    const name = f.name.replace(/\.[^.]+$/, "");
+    if (/\.txt$/i.test(f.name)) { // 「ファイル名の行＋台詞の行」を読み取る
+      for (const block of (await f.text()).split(/\r?\n\s*\r?\n/)) {
+        const [key, ...text] = block.trim().split(/\r?\n/);
+        if (text.length) lines[key.trim()] = text.join("");
+      }
+      localStorage.setItem("hisho-lines", JSON.stringify(lines));
+    } else {
+      await new Promise((ok, ng) => { const t = db.transaction("files", "readwrite"); t.objectStore("files").put(f, name); t.oncomplete = ok; t.onabort = ng; });
+      if (name === "app_BGM" && bgm) { bgm.stop(); bgm = null; }
+      await decode(name, f);
+    }
+  }
+  startBgm(); e.target.value = ""; alert("読み込みました");
+};
+function loadSounds() {
+  db.transaction("files").objectStore("files").openCursor().onsuccess = e => {
+    const c = e.target.result; if (c) { decode(c.key, c.value); c.continue(); }
+  };
+}
+for (const k of ["voice","bgm","se"]) $("v-" + k).oninput = e => { vol[k] = +e.target.value; applyVolume(); };
+applyVolume();
+
+// ---- 妖精メニュー ----
+function menu(show) {
+  $("menu").hidden = !show; $("orb").classList.toggle("open", show);
+  const d = localStorage.getItem("hisho-backup");
+  $("last").textContent = d ? `最終バックアップ：${d}（${-daysLeft(d)}日前）` : "最終バックアップ：まだありません";
+}
+$("orb").onclick = () => {
+  if (!$("menu").hidden) return say(pickTalk());
+  menu(true); greet(pickTalk());
+};
+$("close").onclick = () => menu(false);
+$("menu").onclick = e => { if (e.target === $("menu")) menu(false); };
 
 // ---- 操作 ----
 async function remove(item, moved) {
   await write(s => { s.delete(item.id); if (moved) s.put(moved); });
+  if (!moved) {
+    if (TABS.task[1].includes(item.area)) { se("app_SE_done"); say("done", 0.5); } else say("used");
+  }
   lastRemoved = { item, moved };
   $("undo").hidden = false;
   clearTimeout(remove.timer); remove.timer = setTimeout(() => $("undo").hidden = true, 6000);
@@ -152,6 +281,16 @@ $("undo").onclick = async () => {
   await write(s => { s.put(item); if (moved) s.delete(moved.id); });
   $("undo").hidden = true; reload();
 };
+// 買った品を、期限を確認して食品・備蓄へ移す
+function bought(i) {
+  const places = [...TABS.food[1], ...TABS.stock[1]];
+  const used = places.find(p => hist[p + "/" + i.name]);
+  const area = i.from || used || "冷蔵庫";
+  const h = hist[area + "/" + i.name];
+  edit({ ...i, area, due: h && h.days !== null ? after(h.days) : "", kind: h?.kind || "" });
+  editing.bought = true;
+  $("addBtn").textContent = "登録";
+}
 function edit(i) {
   tab = Object.keys(TABS).find(k => TABS[k][1].includes(i.area)); sub = i.area;
   clearForm(); editing = i;
@@ -168,34 +307,57 @@ $("form").onsubmit = async e => {
   const item = { id: editing ? editing.id : crypto.randomUUID(), area: sub, name, due,
     time: tab === "task" && due ? $("time").value : "",
     kind: tab === "food" && due ? $("kind").value : "" };
+  const wasBought = editing?.bought;
+  const isNew = !editing;
   await write(s => s.put(item));
+  if (wasBought) { se("app_SE_done"); say("bought", 0.5); }
+  else if (isNew) {
+    se("app_SE_add");
+    const voice = sub === "買い物" ? "add_shop" : tab === "task" ? "add_task" : "add_food";
+    if (Date.now() - (lastAdd[voice] || 0) > 60000) say(voice, 0.5); // 連続登録では最初の1回だけ
+    lastAdd[voice] = Date.now();
+  }
   delete hist[sub + "/" + name]; // 使った順に並べ直す
   hist[sub + "/" + name] = { days: due ? Math.max(0, daysLeft(due)) : null, kind: item.kind };
-  saveHist(); clearForm(); reload();
-  $("name").focus(); // 続けて入力できるようにする
+  saveHist(); clearForm();
+  if (wasBought) { tab = "task"; sub = "買い物"; } // 次の品を続けて処理できるように戻る
+  reload();
+  if (!wasBought) $("name").focus(); // 続けて入力できるようにする
 };
 $("due").onchange = renderChips;
 
 // ---- バックアップ ----
 $("save").onclick = async () => {
-  const file = new File([JSON.stringify({ items, hist })], `hisho-${after(0)}.json`, { type:"application/json" });
-  if (navigator.canShare?.({ files:[file] })) { try { await navigator.share({ files:[file] }); } catch {} return; }
+  const file = new File([JSON.stringify({ version:2, date:after(0), items, hist, volume:vol, lines })], `hisho-${after(0)}.json`, { type:"application/json" });
+  const done = () => { localStorage.setItem("hisho-backup", after(0)); menu(true); say("backup"); };
+  if (navigator.canShare?.({ files:[file] })) {
+    try { await navigator.share({ files:[file] }); done(); } catch {} // 中止した場合は記録しない
+    return;
+  }
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+  a.href = URL.createObjectURL(file); a.download = file.name; a.click(); done();
 };
 $("load").onchange = async e => {
   try {
     const data = JSON.parse(await e.target.files[0].text());
-    await write(s => data.items.forEach(i => s.put(i)));
-    Object.assign(hist, data.hist); saveHist(); reload();
-    alert("読み込みました");
+    if (!Array.isArray(data.items)) throw new Error();
+    if (confirm("今の内容を、バックアップの内容に置き換えますか？")) {
+      await write(s => { s.clear(); data.items.forEach(i => s.put(i)); });
+      hist = data.hist || {}; saveHist();
+      if (data.volume) { vol = data.volume; applyVolume(); }
+      if (data.lines) { lines = data.lines; localStorage.setItem("hisho-lines", JSON.stringify(lines)); }
+      reload(); menu(false);
+    }
   } catch { alert("読み込めないファイルです"); }
   e.target.value = "";
 };
 
-open().then(d => { db = d; reload(); }).catch(() => alert("保存領域を開けませんでした"));
+open().then(d => { db = d; reload(); loadSounds(); }).catch(() => alert("保存領域を開けませんでした"));
 // 日付が変わったあとに開き直したら表示を更新する
-document.addEventListener("visibilitychange", () => { if (!document.hidden && db) render(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) ac.suspend(); // 画面を離れたらBGMを止める
+  else if (db) { ac.resume(); render(); }
+});
 </script>
 </body>
 </html>
